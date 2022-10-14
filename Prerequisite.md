@@ -1,0 +1,36 @@
+1. [GitHub](https://github.com/) account.
+2. [Git](https://git-scm.com/downloads), for computer users.
+3. [Working Copy](https://workingcopyapp.com/), for iOS/iPadOS users.
+4. [Termux](https://termux.com/), for Android users.
+
+<details>
+    <summary>What is Git?</summary>
+    Git is a free and open source distributed version control system created by Linus Torvalds in 2005.
+</details>
+
+<details>
+    <summary>What is GitHub?</summary>
+    GitHub is a for-profit company that offers a cloud-based Git repository hosting service. Essentially, it makes it a lot easier for individuals and teams to use Git for version control and collaboration.
+</details>
+
+<details>
+<summary>How does Git works?</summary>
+<p align="center">
+  <img src="https://miro.medium.com/max/1400/1*gPBljo_uRh-IBtHY2oB7ig.png"/>
+</p>
+<hr>
+<p align="center">
+  <img src="https://miro.medium.com/max/1400/1*2QHqhirz3VbOCjfEwFbVXA.png"/>
+</p>
+</details>
+
+## ⚠️ Limitations of GitHub
+
+1. Recommend repositories remain small, ideally less than 1 GB, and less than 5 GB is strongly recommended.
+2. GitHub blocks pushes that exceed 100 MB, and you will receive a warning form Git when you attempt to add or update a file larger than 50 MB.
+3. Use [Git Large File Storage (Git LFS)](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage), if you really need to track those big files with Git.
+
+## ⚠️ Things you should avoid
+
+1. Open multiple instances of Logseq at a time, e.g. open Logseq on your computer and on your phone at the same time. This will cause conflict in your repo.
+2. Put large files in `assets` folder, like images, videos, etc.

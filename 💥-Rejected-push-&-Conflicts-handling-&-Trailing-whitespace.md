@@ -1,0 +1,101 @@
+## What is Rejected push?
+
+Rejected push happens when the remote (eg, GitHub) contains modifications that you have yet to download. This can happen if you forgot to do a pull in your local version before commitng new changes to it.
+
+## What is Git Conflict?
+
+Git conflict happens when you have two commits, one local and the other remote, which modify the same file in the same lines.
+
+## What is Trailing whitespace?
+
+Trailing whitespace happens due to two reasons:
+
+1. CRLF : Windows uses CRLF(carriage return line feed: `\r\n`) and Unix uses LF(line feed `\n`).
+2. Trailing whitespace: File contains lines ending with space.
+
+## Why do I need to know how to solve rejected push & Git conflict?
+
+Rejected push and Git conflict are something every Git users will meet eventually. It's important to know how to solve them.
+
+## Case study
+
+For example, You type "I'm faithful to Logseq." in your journal on your pc, but you also type "Na, I also use other note-taking tools." in your journal on your phone at the same time. GitHub will accept the first commit you push to it. But when you push the second commit, Git will say something like:
+
+```bash
+error: failed to push some refs to 'github.com:{your-username}/{your-reponame}.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. Integrate the remote changes (e.g.
+hint: 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+which basically means: "WTF Bruh, I can't believe you just lied to me. How can I trust you again?"
+
+So you type `git pull` in your **Git Bash**/**iTerms**/**Termux** to gain GitHub's trust again, like what Git suggested in `hint:`. And that's how to resolve most of the `rejected push`.
+
+However, sometimes that's not enough. After using `git pull` to update your local repo, Git will say:
+
+```bash
+Auto-merging {the conflict file} #e.g. journals/2022_04_23.md
+CONFLICT (content): Merge conflict in {the conflict file}
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+which means you have to manually delete which part you don't want.
+
+So you open {the conflict file} with whatever text editor you like and fix it.
+
+In the text editor:
+
+```txt
+<<<<<<< HEAD
+- I’m faithful to Logseq. # Ok, I choose to keep this part.
+=======
+- Na, I also use other note-taking tools.
+>>>>>>> 744f5cf94a46da43f5b318dab74c0f672bae31e2
+```
+
+After deletion:
+
+```txt
+- I’m faithful to Logseq.
+```
+
+Open Logseq and that let Logseq do the rest (Logseq will `commit` and `push` due to git hooks setting.) for you, and the `Git conflict` should be resolved. Now you should only see the chosen part remain in your GitHub repo. And you are again a happy Logseq user now! 😍
+
+NOTE: For <img src="https://raw.githubusercontent.com/CharlesChiuGit/Logseq-Git-Sync-101/main/src/android.svg" width="25"/> Android users, you have to manually `commit` and `push` the changes since [your workflow](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/For-Android-users) does not contain `git hooks` I provided.
+
+NOTE: Sometimes, it's the `logseq/metadata.edn` or `logseq/pages-metadata.edn` having Git conflicts. This is trickier because you cannot tell easily which part is the one you need to keep. In this case I would suggest simply remove `logseq/metadata.edn` or `logseq/pages-metadata.edn` and do a `git pull` again, that will restore it from the one coming from GitHub. After pulling `logseq/metadata.edn` or `logseq/pages-metadata.edn` from GitHub, `Re-index` and `Refresh` Logseq are advised.
+
+## Trailing whitespace handling
+
+In your **Git Bash**/**iTerms**/**Termux**, turn off crlf check in your Git config.
+
+```bash
+git config --global core.autocrlf false
+git config --global core.safecrlf false
+```
+
+and try to push again.
+
+If that's not enough, add below code in your `.git/hooks/pre-commit` to remove trailing whitespace.
+
+```bash
+if git rev-parse --verify HEAD >/dev/null 2>&1
+then
+    against=HEAD
+else
+    # Initial commit: diff against an empty tree object
+    against=4b825dc642cb6eb9a060e54bf8d69288fbee4904 # <the first commit id of your repo>
+fi
+
+# Find files with trailing whitespace
+for FILE in `exec git diff-index --check $against -- | sed '/^[+-]/d' | (sed -r 's/:[0-9]+:.*//' > /dev/null 2>&1 || sed -E 's/:[0-9]+:.*//') | uniq` ; do
+    # Fix them!
+    (sed -i 's/[[:space:]]*$//' "$FILE" > /dev/null 2>&1 || sed -i '' -E 's/[[:space:]]*$//' "$FILE")
+    git add "$FILE"
+    echo "NOTE: removed trailing whitespace from $FILE"
+done
+```
+
+and try to push again.

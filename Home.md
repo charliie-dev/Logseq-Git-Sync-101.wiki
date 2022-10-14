@@ -34,3 +34,7 @@ If you are a Linux user, why are you still watching this repo? Shooo. 😎
 
 Lol, just a joke. Take the steps in macOS section as reference if you need it.
 </details>
+
+## 💥 Omg, Something blows up!(FAQ)
+
+Please check [Rejected push & Conflicts handling & Trailing whitespace]().

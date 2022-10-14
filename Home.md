@@ -2,17 +2,17 @@ Welcome to the Logseq-Git-Sync-101 wiki!
 
 ## 🎩 Suit up!
 
-Please check [Prerequisite]() and get yourself a cup of coffee ☕.
+Please check [Prerequisite](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/Prerequisite) and get yourself a cup of coffee ☕.
 
 ## 🤔 So how does this method work?
 
-Please check [Workflow](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/For-Windows-users).
+Please check [Workflow](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/%F0%9F%AA%9C-Workflow).
 
 ## Now you need another cup of coffee...
 
 ###  <img src="https://raw.githubusercontent.com/CharlesChiuGit/Logseq-Git-Sync-101/main/src/Windows.svg" width="25"/> For Windows users
 
-Please check [Windows]().
+Please check [Windows](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/For-Windows-users).
 
 ### <img src="https://raw.githubusercontent.com/CharlesChiuGit/Logseq-Git-Sync-101/main/src/Apple.svg" width="25"/> For macOS users
 

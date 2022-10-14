@@ -32,5 +32,5 @@ Please check [Android]().
     <summary>Linux users click here</summary>
 If you are a Linux user, why are you still watching this repo? Shooo. 😎
 
-Lol, just a joke. Take the steps in MacOS's section as reference if you need it.
+Lol, just a joke. Take the steps in macOS section as reference if you need it.
 </details>

@@ -1,0 +1,25 @@
+### Set up Git
+
+This is like typing in the account/password, so make sure you follow **ALL** the steps in [set-up-git](https://docs.github.com/en/get-started/quickstart/set-up-git).
+
+※ Noted: `SSH-keys` is preferred to use in this workflow, **PLEASE** set it properly, **PLEASE**. [Connecting over SSH Section Link](https://docs.github.com/en/get-started/quickstart/set-up-git#connecting-over-ssh)
+
+### Create a private repo
+
+This is like creating a folder in GitHub, follow [create-a-repo](https://docs.github.com/en/get-started/quickstart/create-a-repo) to create a **private** repo.
+
+※ Noted: If you create a **public** repo, that means everyone on GitHub can see what you put in there. You don't want that, do you?
+
+### Add .gitignore in your repo (Optional)
+
+In your repo page > Add file > Create new file > Name your file: `.gitignore`.
+Type those:
+
+```.gitignore
+logseq/bak/
+logseq/.recycle
+```
+
+### Download this repo, for computer users
+
+Click the green `Code` button of this repo and `Download ZIP`, then unzip it for later use.

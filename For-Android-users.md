@@ -6,7 +6,7 @@
 
    ```bash
    git config --global user.name "John Doe"
-   git config --global user.email johndoe@example.com`
+   git config --global user.email johndoe@example.com
    ```
 
    NOTE: This is the name and email which will go into commits, it can be anything, not necessary related to your GitHub account.

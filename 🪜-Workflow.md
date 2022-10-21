@@ -8,7 +8,7 @@ NOTE: `SSH-keys` is preferred to use in this workflow, **PLEASE** set it properl
 
 This is like creating a folder in GitHub, follow [create-a-repo](https://docs.github.com/en/get-started/quickstart/create-a-repo) to create a **private** repo.
 
-※ Noted: If you create a **public** repo, that means everyone on GitHub can see what you put in there. You don't want that, do you?
+NOTE: If you create a **public** repo, that means everyone on GitHub can see what you put in there. You don't want that, do you?
 
 ### Add .gitignore in your repo (Optional)
 
@@ -23,3 +23,5 @@ logseq/.recycle
 ### Download this repo, for computer users
 
 Click the green `Code` button of this repo and `Download ZIP`, then unzip it for later use.
+
+### Now follows the steps depand on your OS.

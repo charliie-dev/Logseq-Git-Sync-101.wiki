@@ -35,6 +35,6 @@ If you are a Linux user, why are you still watching this repo? Shooo. 😎
 Lol, just a joke. Take the steps in macOS section as reference if you need it.
 </details>
 
-## 💥 Omg, Something blows up!(FAQ)
+## 💥 Omg, Something blows up!
 
 Please check [FAQ](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/%F0%9F%92%A5-FAQ).

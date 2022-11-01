@@ -4,9 +4,9 @@
   </a>
 </p>
 
-<blockquote align="center">
+<div align="center">
     For video learners, here is a great video made by David Allen.
-</blockquote>
+</div>
 
 NOTE: For people need more graphical instructions, check [this post by martyna](https://martyna.io/how-to-sync-logseq-via-git-across-devices-and-platforms/).
 

@@ -24,4 +24,18 @@ logseq/.recycle
 
 Click the green `Code` button of this repo and `Download ZIP`, then unzip it for later use.
 
+### (Optional) git proxy
+
+Set up git proxy:
+```sh
+git config --global http.proxy http://127.0.0.1:1087
+git config --global https.proxy https://127.0.0.1:1087
+```
+
+Unset git proxy:
+```sh
+git config --global --unset http.proxy
+git config --global --unset https.proxy
+```
+
 ### Now follows the steps depand on your OS.

@@ -37,4 +37,4 @@ Lol, just a joke. Take the steps in macOS section as reference if you need it.
 
 ## 💥 Omg, Something blows up!(FAQ)
 
-Please check [Rejected push & Conflicts handling & Trailing whitespace and FAQ](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/%F0%9F%92%A5-Rejected-push-&-Conflicts-handling-&-Trailing-whitespace-and-FAQ).
+Please check [FAQ](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/%F0%9F%92%A5-FAQ).

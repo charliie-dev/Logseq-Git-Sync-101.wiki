@@ -1,3 +1,12 @@
+## Why is my ssh-key not work?
+
+Please check if your remote url looks like `git@github.com:{USERNAME}/{REPOSITORY}.git`
+  - You can find it in `Logseq graph folder/.git/config`. 
+
+## `The current repository is not synchronized with the remote repository, please check.`
+
+`cd` in your Logseq graph folder in terminal and ype `git fetch --prune`.
+
 ## What is Rejected push?
 
 Rejected push happens when the remote (eg, GitHub) contains modifications that you have yet to download. This can happen if you forgot to do a pull in your local version before commitng new changes to it.

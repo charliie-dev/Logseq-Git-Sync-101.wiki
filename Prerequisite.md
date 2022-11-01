@@ -34,3 +34,12 @@
 
 1. Open multiple instances of Logseq at a time, e.g. open Logseq on your computer and on your phone at the same time. This will cause conflict in your repo.
 2. Put large files in `assets` folder, like images, videos, etc.
+
+## Common terminal command you should know
+
+- `cd`: stands for `change directories`, ie, `cd downloads/` to go into your `downloads` folder in terminal.
+- `ls -a`: stands for `list all`. This command will show everything in your current directory.
+- `rm -r`: stands for `remove recursively`. This command will remove folders and files, ie, `rm -r downloads`.
+- `pwd`: stands for `print working directory`, ie, `pwd` -> `/home/USER/downloads`.
+- `mv`: stands for `move`, ie, `mv test1.md downloads/` will move `test1.md` to `downloads` folder.
+- `cat`: stand for `concatenate`. This command will print the content of a file in terminal, ie, `cat test1.md`.

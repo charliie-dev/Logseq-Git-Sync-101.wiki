@@ -1,4 +1,4 @@
-## Why is my ssh-key not work?
+## Why is my ssh-key not working?
 
 Please check if your remote url looks like `git@github.com:{USERNAME}/{REPOSITORY}.git`
   - You can find it in `Logseq graph folder/.git/config`. 

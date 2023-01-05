@@ -20,6 +20,8 @@ logseq/bak/
 logseq/.recycle
 ```
 
+NOTE: For users before 0.8.11, you can choose to add `logseq/pages-metadata.edn` in `.gitignore` or upgrade to 0.8.11 and remove `logseq/pages-metadata.edn` since it's deprecated. [ref](https://github.com/logseq/logseq/releases/tag/0.8.11)
+
 ### Download this repo, for computer users
 
 Click the green `Code` button of this repo and `Download ZIP`, then unzip it for later use.

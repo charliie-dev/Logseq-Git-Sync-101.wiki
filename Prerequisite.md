@@ -4,6 +4,7 @@
 4. [a-Shell](https://holzschu.github.io/a-Shell_iOS/), for iOS/iPadOS users, free. 
     - ⚠️ Disclaimer: You need to work in terminal, you might broke your device if you don't know what's your doing, take your own risk.
 5. [Termux](https://termux.com/), for Android users.
+    - ⚠️ Disclaimer: You need to work in terminal, you might broke your device if you don't know what's your doing, take your own risk.
 
 <details>
     <summary>What is Git?</summary>

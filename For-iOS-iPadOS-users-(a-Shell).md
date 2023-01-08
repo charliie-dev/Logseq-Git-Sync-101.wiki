@@ -15,7 +15,7 @@ NOTE: All commands should be typed in a-Shell interface.
 7. Make Shortcut(Automation):
    - On Logseq open:
      <p align="center">
-        <img src="https://user-images.githubusercontent.com/32497323/211206862-c0e926a7-460a-4d03-96c2-7ba31dc6bd99.png" width="50%"/>
+        <img src="https://user-images.githubusercontent.com/32497323/211211907-2e2f511b-80c1-4046-b62d-aab32c9b73db.png" width="50%"/>
      </p>
    - On Logseq exit:
      <p align="center">

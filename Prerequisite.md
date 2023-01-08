@@ -1,7 +1,8 @@
 1. [GitHub](https://github.com/) account.
 2. [Git](https://git-scm.com/downloads), for computer users.
 3. [Working Copy](https://workingcopyapp.com/), for iOS/iPadOS users, partpartially free.
-4. [a-Shell](https://holzschu.github.io/a-Shell_iOS/), for iOS/iPadOS users, free.
+4. [a-Shell](https://holzschu.github.io/a-Shell_iOS/), for iOS/iPadOS users, free. 
+    - ⚠️ Disclaimer: You need to work in terminal, you might broke your device if you don't know what's your doing, take your own risk.
 5. [Termux](https://termux.com/), for Android users.
 
 <details>

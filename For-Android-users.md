@@ -34,7 +34,7 @@
 
    ```bash
    #!/usr/bin/bash
-   source ~/../usr/bin/source-ssh-agent
+   source ~/../usr/bin/source-ssh-agent # path might varied based on your system and brand
    cd {your repo location}  # eg: cd ~/documents/MyGraph
    git pull
    ```
@@ -45,7 +45,7 @@
 
    ```bash
    #!/usr/bin/bash
-   source ~/../usr/bin/source-ssh-agent
+   source ~/../usr/bin/source-ssh-agent # path might varied based on your system and brand
    cd {your repo location}
    git add -A
    git commit -m "sync from android"

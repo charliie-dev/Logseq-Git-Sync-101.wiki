@@ -4,6 +4,11 @@ This is like typing in the account/password, so make sure you follow **ALL** the
 
 NOTE: `SSH-key without passward` is preferred to use in this workflow, **PLEASE** set it properly, **PLEASE**. [Connecting over SSH Section Link](https://docs.github.com/en/get-started/quickstart/set-up-git#connecting-over-ssh)
 
+NOTE: Some OS doesn't start `ssh-agent` by default. Here are some references to start it by default.
+- Windows: [How to enable OpenSSH Agent to access your github repositories on Windows PowerShell](https://dev.to/aka_anoop/how-to-enable-openssh-agent-to-access-your-github-repositories-on-windows-powershell-1ab8)
+- Linux: [Start ssh-agent on login](https://stackoverflow.com/questions/18880024/start-ssh-agent-on-login)
+- macOS: [Proper use of SSH client in Mac OS X](https://www.getpagespeed.com/work/proper-use-of-ssh-client-in-mac-os-x)
+
 ### Create a private repo
 
 This is like creating a folder in GitHub, follow [create-a-repo](https://docs.github.com/en/get-started/quickstart/create-a-repo) to create a **private** repo.

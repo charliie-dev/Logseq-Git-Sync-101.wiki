@@ -3,9 +3,17 @@
 Please check if your remote url looks like `git@github.com:{USERNAME}/{REPOSITORY}.git`
   - You can find it in `Logseq graph folder/.git/config`. 
 
-## `The current repository is not synchronized with the remote repository, please check.`
+## How to fix error: `The current repository is not synchronized with the remote repository, please check.`
 
 `cd` in your Logseq graph folder in terminal and ype `git fetch --prune`.
+
+## Why and how to fix error: "fatal: not in a git directory"?
+
+It happens after [git v2.35.2](https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.35.2.txt). git v2.35.2 add `safe.directory` option to solve [CVE-2022-24765](https://lore.kernel.org/git/xmqqv8veb5i6.fsf@gitster.g/). 
+
+If user haven't add the path of the repo to `~/.gitconfig`, it will show similar error to prevent user to use git commands.
+
+Use `git config --global --add safe.directory <git folder>` to solve the issue.
 
 ## What is Rejected push?
 

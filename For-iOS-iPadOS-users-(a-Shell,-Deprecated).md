@@ -1,3 +1,4 @@
+NOTE: Please view deprecation details at #33
 NOTE: All commands should be typed in a-Shell interface.
 1. Open a-Shell and generate a new ssh-key for your device.
     - Basically, follow the steps in [here][^1], and a hidden `.ssh` folder will be automatically created in the a-Shell directory.

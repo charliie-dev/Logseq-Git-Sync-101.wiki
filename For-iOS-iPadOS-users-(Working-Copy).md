@@ -30,7 +30,9 @@ NOTE: If you are a student, you can sign up [github student pack](https://educat
 <p align="center">
   <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/b8297df3-9e91-4d41-a65f-4c03abca8092" width="30%"/>
 </p>
+
    - Make sure your in `My iPhone/iPad` (I would suggest don't choose iCloud to avoid some syncing issue) > create a new sub-folder under the Logseq-icon one (I would suggest don't name the folder with the same name as your repo.) > click `Done`
+
 5. Open `Logseq` and add new graph to that folder.
 6. Open `ShortCuts` > Automation > Create Personal Automation:
    - On App Open:

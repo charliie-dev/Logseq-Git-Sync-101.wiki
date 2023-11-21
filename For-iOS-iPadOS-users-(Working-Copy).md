@@ -18,14 +18,17 @@ NOTE: If you are a student, you can sign up [github student pack](https://educat
 <p align="center">
   <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/2ca07bf4-380b-4d5b-8476-5af1992ecc5d" width="30%"/>
 </p>
+
    - In the repo, tap on `Repository`
 <p align="center">
   <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/11f4cb10-9031-4bdc-82df-ea1cbbf1d8da" width="30%"/>
 </p>
+
    - In the `Repository`, tap on down carrot
 <p align="center">
   <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/15e88cab-c866-4581-984c-9d536f78bbda" width="30%"/>
 </p>
+
    - In the down carrot menu, choose `> Link Repository to`, then choose `Directory`.
 <p align="center">
   <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/b8297df3-9e91-4d41-a65f-4c03abca8092" width="30%"/>

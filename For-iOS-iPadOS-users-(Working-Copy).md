@@ -5,17 +5,32 @@
 </p>
 
 <div align="center">
-    For video learners, here is a great video made by David Allen.
+    For video learners, here is a great video made by David Allen. (This video might be out-dated, depends on your Working Copy's version.)
 </div>
-
-NOTE: For people need more graphical instructions, check [this post by martyna](https://martyna.io/how-to-sync-logseq-via-git-across-devices-and-platforms/).
 
 NOTE: If you are a student, you can sign up [github student pack](https://education.github.com/pack) and apply for free Working Copy Pro.
 
 1. Pay for the Pro version of the App `Working Copy`, it is cheap since you will never bother by iCloud crashing your Logseq anymore.
 2. Open Working Copy > Settings(⚙️) > Hosting Providers > Click `Test` > Sign-in to your GitHub account.
-3. Open `Working Copy` > click `+` > Clone repository > Choose your repo.
-4. When download is done, long-press on the repo > Share > Link Repository to Folder > My iPhone/iPad (I would suggest don't choose iCloud) > Logseq-icon folder > create a new sub-folder under the Logseq-icon one (I would suggest don't name the folder with the same name as your repo.) > click `Done`
+3. Open `Working Copy` > click `+` > `Clone repository` > Choose your repo and hit `Clone`.
+4. When download is done:
+   - Tap on the repo, in my case: `Logseq_deb`
+<p align="center">
+  <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/2ca07bf4-380b-4d5b-8476-5af1992ecc5d" width="30%"/>
+</p>
+   - In the repo, tap on `Repository`
+<p align="center">
+  <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/11f4cb10-9031-4bdc-82df-ea1cbbf1d8da" width="30%"/>
+</p>
+   - In the `Repository`, tap on down carrot
+<p align="center">
+  <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/15e88cab-c866-4581-984c-9d536f78bbda" width="30%"/>
+</p>
+   - In the down carrot menu, choose `> Link Repository to`, then choose `Directory`.
+<p align="center">
+  <img src="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/assets/32497323/b8297df3-9e91-4d41-a65f-4c03abca8092" width="30%"/>
+</p>
+   - Make sure your in `My iPhone/iPad` (I would suggest don't choose iCloud to avoid some syncing issue) > create a new sub-folder under the Logseq-icon one (I would suggest don't name the folder with the same name as your repo.) > click `Done`
 5. Open `Logseq` and add new graph to that folder.
 6. Open `ShortCuts` > Automation > Create Personal Automation:
    - On App Open:

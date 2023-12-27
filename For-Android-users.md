@@ -23,9 +23,11 @@
    NOTE: This is the name and email which will go into commits, it can be anything, not necessary related to your GitHub account.
 
 6. In the Termux terminal, type `termux-setup-storage` to allow Termux access to your internal storage and/or SD card
-7. In the Termux terminal, create a folder for your graph, for example `cd documents; mkdir MyGraph` and clone your repo there with the command `git clone git@github.com:{your-username}/{your-reponame}.git ~/documents/MyGraph`
+7. In the Termux terminal, create a folder for your graph, for example `cd documents; mkdir MyGraph` and clone your repo there with the command `git clone git@github.com:{your-username}/{your-reponame}.git ~/storage/shared/MyGraph`
 8. Open Logseq and add a graph on that folder. Check that all looks ok.
-9. Type `git config --global --add safe.directory ~/documents/MyGraph` to enable Git operations on that folder.
+9. Type `git config --global --add safe.directory ~/storage/shared/MyGraph` to enable Git operations on that folder.
+   
+   NOTE: If you encounter issues like [this](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/issues/34), please make sure you are using the correct path.
 
 ## Install shortcuts to synchronize the repository
 

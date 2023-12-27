@@ -31,7 +31,7 @@
 
 ## AutoSync via CronJob
 
-NOTE: It might increase your battery usage drastically, I personally recommend the shortcut method below.
+NOTE: It might increase your battery usage drastically, I highly recommend the shortcut method below.
 
 Check [this gist](https://gist.github.com/Makeshift/43c7ecb3f1c28a623ea4386552712114) for more.
 

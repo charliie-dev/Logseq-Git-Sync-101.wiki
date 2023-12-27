@@ -29,6 +29,12 @@
    
    NOTE: If you encounter issues like [this](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/issues/34), please make sure you are using the correct path.
 
+## AutoSync via CronJob
+
+NOTE: It might increase your battery usage drastically, I personally recommend the shortcut method below.
+
+Check [this gist](https://gist.github.com/Makeshift/43c7ecb3f1c28a623ea4386552712114) for more.
+
 ## Install shortcuts to synchronize the repository
 
 1. Install `Termux:Widgets` from `F-droid`.

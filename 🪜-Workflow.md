@@ -9,6 +9,27 @@ NOTE: Some OS doesn't start `ssh-agent` by default. Here are some references to 
 - Linux: [Start ssh-agent on login](https://stackoverflow.com/questions/18880024/start-ssh-agent-on-login)
 - macOS: [Proper use of SSH client in Mac OS X](https://www.getpagespeed.com/work/proper-use-of-ssh-client-in-mac-os-x)
 
+Then you need to add a config telling ssh to use the credential you just created!
+
+Here's how it work:
+
+1. Add a **file** named `config` (without any extension) under `~/.ssh`
+2. Edit it using your preferred text editor, add following text into the file
+```
+# github
+Host github.com
+    User git
+    HostName github.com
+    PreferredAuthentications publickey
+    IdentityFile <path to your private key file>
+    ServerAliveInterval 300
+    ServerAliveCountMax 10
+```
+3. Test if it worked using command 
+```
+ssh -T github.com
+```
+
 ### Create a private repo
 
 This is like creating a folder in GitHub, follow [create-a-repo](https://docs.github.com/en/get-started/quickstart/create-a-repo) to create a **private** repo.

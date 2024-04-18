@@ -5,7 +5,34 @@ Please check if your remote url looks like `git@github.com:{USERNAME}/{REPOSITOR
 
 ## How to fix error: `The current repository is not synchronized with the remote repository, please check.`
 
-`cd` in your Logseq graph folder in terminal and ype `git fetch --prune`.
+`cd` in your Logseq graph folder in terminal and type `git fetch --prune`.
+
+## How to fix error: `Permission denied:(publickey).`
+
+Have you established ssh connection with github yet?
+
+If you haven't, please refer to  [this tutorial](https://docs.github.com/en/get-started/getting-started-with-git/set-up-git#connecting-over-ssh)
+
+If you did, you might need to add a config telling ssh to use a specific credential !
+
+Here's how it work:
+
+1. Add a **file** named `config` (without any extension) under `~/.ssh`
+2. Edit it using your preferred text editor, add following text into the file
+```
+# github
+Host github.com
+    User git
+    HostName github.com
+    PreferredAuthentications publickey
+    IdentityFile <path to your private key file>
+    ServerAliveInterval 300
+    ServerAliveCountMax 10
+```
+3. Test if it worked using command 
+```
+ssh -T github.com
+```
 
 ## Why and how to fix error: "fatal: not in a git directory"?
 

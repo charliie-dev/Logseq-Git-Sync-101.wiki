@@ -17,7 +17,7 @@ After Git is set and a private repo is created:
 4. If it's your first time git clone something from GitHub, it will probably ask if you agree to authorized the connection, just type `Yes` and hit enter.
 5. After it's done, you should see a new folder with your repo name.
 6. Open the folder, there should have a hidden folder named `.git`.
-7. Copy&paste the `post-commit` and `pre-commit` in `.git/hooks`.
+7. Copy the `pre-commit` and `post-commit` files from this repo's [`git-hooks/`](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/tree/main/git-hooks) folder (it's in the ZIP you downloaded in the [Workflow](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/%F0%9F%AA%9C-Workflow) step) into your graph's `.git/hooks/` folder.
 8. Right click in `.git/hooks` and click `New Terminal at folder`, type
 
    ```bash

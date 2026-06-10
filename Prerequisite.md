@@ -1,10 +1,11 @@
 1. [GitHub](https://github.com/) account.
 2. [Git](https://git-scm.com/downloads), for computer users.
-3. [Working Copy](https://workingcopyapp.com/), for iOS/iPadOS users, partpartially free.
-4. [a-Shell](https://holzschu.github.io/a-Shell_iOS/), for iOS/iPadOS users, free. 
-    - ⚠️ Disclaimer: You need to work in terminal, you might broke your device if you don't know what's your doing, take your own risk.
+3. [Working Copy](https://workingcopyapp.com/), for iOS/iPadOS users, partially free.
+4. [a-Shell](https://holzschu.github.io/a-Shell_iOS/), for iOS/iPadOS users, free.
+    - ⚠️ **Deprecated**: the a-Shell workflow is no longer maintained here; Working Copy is the recommended iOS/iPadOS option. See [For iOS/iPadOS users (a-Shell, Deprecated)](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/For-iOS-iPadOS-users-\(a-Shell,-Deprecated\)).
+    - ⚠️ Disclaimer: You need to work in a terminal; you might break your device if you don't know what you're doing, so proceed at your own risk.
 5. [Termux](https://termux.com/), for Android users.
-    - ⚠️ Disclaimer: You need to work in terminal, you might broke your device if you don't know what's your doing, take your own risk.
+    - ⚠️ Disclaimer: You need to work in a terminal; you might break your device if you don't know what you're doing, so proceed at your own risk.
 
 <details>
     <summary>What is Git?</summary>
@@ -30,7 +31,7 @@
 ## ⚠️ Limitations of GitHub
 
 1. Recommend repositories remain small, ideally less than 1 GB, and less than 5 GB is strongly recommended.
-2. GitHub blocks pushes that exceed 100 MB, and you will receive a warning form Git when you attempt to add or update a file larger than 50 MB.
+2. GitHub blocks pushes that exceed 100 MB, and you will receive a warning from Git when you attempt to add or update a file larger than 50 MB.
 3. Use [Git Large File Storage (Git LFS)](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage), if you really need to track those big files with Git.
 
 ## ⚠️ Things you should avoid

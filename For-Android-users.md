@@ -48,7 +48,7 @@ Check [this gist](https://gist.github.com/Makeshift/43c7ecb3f1c28a623ea438655271
    git pull
    ```
 
-   NOTE: If you use password-free private keys for Git you don't need the `ssh-agent` line. You can include it to avoid typing the private key passphrase each time.
+   NOTE: The first two lines are about loading your SSH key and you usually only need **one** of them, not both — `eval $(ssh-agent)` starts a fresh agent for this run, while `source ~/../usr/bin/source-ssh-agent` reuses an agent already running in Termux. If you use a password-free private key you can drop both. Include one only if your key has a passphrase, to avoid retyping it each time.
 
 3. In the same `~/.shortcuts` folder create a second one named, for example, `push-graph` containing:
 
@@ -56,9 +56,11 @@ Check [this gist](https://gist.github.com/Makeshift/43c7ecb3f1c28a623ea438655271
    #!/usr/bin/bash
    eval $(ssh-agent)
    source ~/../usr/bin/source-ssh-agent # path might varied based on your system and brand
-   cd {your repo location}
+   cd {your repo location} || exit 1
    git add -A
-   git commit -m "sync from android"
+   # only commit when something is actually staged, so an empty commit doesn't
+   # abort the script before the push
+   git diff --cached --quiet || git commit -m "sync from android"
    git push
    ```
 

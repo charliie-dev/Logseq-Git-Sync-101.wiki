@@ -87,7 +87,7 @@ If you want to stay on HTTPS, you need a credential helper that can answer non-i
   ```
   Then run a manual `git push` once in the terminal and enter your username + a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) (not your password). After the credential lands in the keychain, Logseq's child process can reuse it.
 
-If commits are also being rejected, check your commit-signing config — a misconfigured GPG setup can block commits before the push even starts. One user reported this working config (adjust paths/keys to your machine):
+If commits are also being rejected, check your commit-signing config — a misconfigured GPG setup can block commits before the push even starts. One user reported the following working config. Note this particular example is from a **Windows** machine, so adjust it for your OS — on macOS the `gpg.program` path is different (e.g. `/opt/homebrew/bin/gpg`) and signing is often unnecessary, so you can simply leave GPG signing off if you don't need it:
 
 ```
 user.name=githubUsername

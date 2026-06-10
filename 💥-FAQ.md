@@ -108,6 +108,15 @@ This workflow automates the **push** side and pulls **on activity**, not in the 
 
 The key limitation: when Logseq is **closed**, nothing fetches in the background. So a change pushed from device A appears on device B the next time you **open** Logseq (or start editing) on device B — not instantly while the app is closed. If you need an explicit refresh after opening, a `Re-index`/`Refresh` (or `Ctrl/Cmd + R`) forces Logseq to pick up the pulled files. For true background fetch you'd have to schedule `git fetch`/`git pull` yourself (e.g. `cron`/`systemd` on desktop), which is outside this guide's scope.
 
+## What do the `pre-commit` / `post-commit` git pull/push failed messages mean?
+
+The git hooks sync your graph automatically, and they now tell you when a sync step fails instead of failing silently. You might see one of these as a Logseq notification:
+
+- **`pre-commit: 'git pull' failed (...). Committing LOCALLY only.`** — Before committing, the hook tried to pull remote changes and couldn't. The most common cause is that the note you just edited also changed on another device, so git won't merge over your unsaved edits. Your edit is still committed locally (nothing is lost), but it hasn't been reconciled with the remote yet, so the next push will likely fail until you do.
+- **`post-commit: 'git push' failed (...).`** — The commit was made but couldn't be pushed, usually because the remote has commits you don't have yet — a [rejected push](#what-is-rejected-push).
+
+**What to do:** open a terminal in your graph folder and run `git pull` to bring in the remote changes (resolve any [conflict](#what-is-git-conflict) it reports), then let Logseq commit again on your next edit, or `git push` from the terminal. This is the same reconciliation described in [Rejected push](#what-is-rejected-push) and [Git Conflict](#what-is-git-conflict) below — the hooks just make it visible now instead of leaving you wondering why a change didn't show up on another device.
+
 ## Why and how to fix error: "fatal: not in a git directory"?
 
 It happens after [git v2.35.2](https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.35.2.txt). git v2.35.2 add `safe.directory` option to solve [CVE-2022-24765](https://lore.kernel.org/git/xmqqv8veb5i6.fsf@gitster.g/). 

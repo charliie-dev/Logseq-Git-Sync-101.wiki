@@ -11,7 +11,7 @@ Please check if your remote url looks like `git@github.com:{USERNAME}/{REPOSITOR
 
 Have you established ssh connection with github yet?
 
-If you haven't, please refer to  [this tutorial](https://docs.github.com/en/get-started/getting-started-with-git/set-up-git#connecting-over-ssh)
+If you haven't, please refer to  [this tutorial](https://docs.github.com/en/get-started/git-basics/set-up-git#connecting-over-ssh)
 
 If you did, you might need to add a config telling ssh to use a specific credential !
 
@@ -31,8 +31,82 @@ Host github.com
 ```
 3. Test if it worked using command 
 ```
-ssh -T github.com
+ssh -T git@github.com
 ```
+
+NOTE: Don't drop the `git@`. `ssh -T github.com` is a frequent typo that GitHub will reject.
+
+## How to fix error: `Connection closed by ... port 22` / `kex_exchange_identification: Connection closed by remote host`?
+
+This usually means a firewall or a proxy (common on some corporate networks and in some regions) is blocking outbound port `22`, so SSH never reaches GitHub. GitHub offers SSH over the HTTPS port (`443`) for exactly this case.
+
+Add this to your `~/.ssh/config`:
+
+```
+Host github.com
+    Hostname ssh.github.com
+    Port 443
+    User git
+```
+
+Then test with:
+
+```
+ssh -T git@github.com
+```
+
+If you now get the `Hi <username>! You've successfully authenticated...` message, you're good. (See GitHub's docs: [Using SSH over the HTTPS port](https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port).)
+
+## Logseq makes local commits but never pushes / `fatal: cannot exec 'ssh': Permission denied` (Snap / Flatpak)
+
+If you installed Logseq as a **Snap** (or Flatpak) package, the sandbox may not grant access to your SSH keys, so commits happen locally but the push silently fails. A regular `git commit` from the terminal works, but Logseq's hook can't reach `ssh`.
+
+For Snap, connect the `ssh-keys` interface:
+
+```
+sudo snap connect logseq:ssh-keys
+```
+
+You can verify the package's interface connections with:
+
+```
+snap connections logseq
+```
+
+(Confirmed on Ubuntu 24.04.) Flatpak users need to grant the equivalent filesystem/SSH access to the Logseq sandbox.
+
+## Can I use HTTPS instead of SSH? / HTTPS authentication fails only inside Logseq (macOS)
+
+Short answer: SSH is strongly recommended. The catch with HTTPS is that Logseq runs `git` as a **child process** that has no access to interactive credential prompts, so a push that works in your terminal can fail when triggered from inside Logseq.
+
+If you want to stay on HTTPS, you need a credential helper that can answer non-interactively:
+
+- On macOS, use the keychain helper and prime it once from the terminal so the credential is stored:
+  ```
+  git config --global credential.helper osxkeychain
+  ```
+  Then run a manual `git push` once in the terminal and enter your username + a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) (not your password). After the credential lands in the keychain, Logseq's child process can reuse it.
+
+If commits are also being rejected, check your commit-signing config — a misconfigured GPG setup can block commits before the push even starts. One user reported this working config (adjust paths/keys to your machine):
+
+```
+user.name=githubUsername
+user.email=youremail@gmail.com
+user.signingkey=ABCDEFAAAAAAAABBBBBBCCCCCCDDDDABC12345
+commit.gpgsign=true
+gpg.program=C:/Program Files/Git/usr/bin/gpg.exe
+tag.gpgsign=true
+```
+
+## How are pulls/fetches automated? How do my changes show up on another device?
+
+This workflow automates the **push** side and pulls **on activity**, not in the background. Here's the full picture:
+
+- **Pull on commit:** the `pre-commit` hook runs `git pull --no-rebase` before each commit (see [git-hooks/pre-commit](https://github.com/charliie-dev/Logseq-Git-Sync-101/blob/main/git-hooks/pre-commit)), so any edit that triggers a commit also pulls remote changes first.
+- **Pull on app open:** the mobile setups pull when Logseq launches — iOS via the `On App Open` Shortcut (`Pull Repository`), Android via the `pull-graph` script.
+- **Auto-commit:** turning on Logseq **Settings → Editor → Version control** (auto-commit) makes Logseq commit periodically, which in turn fires the pull-on-commit hook above.
+
+The key limitation: when Logseq is **closed**, nothing fetches in the background. So a change pushed from device A appears on device B the next time you **open** Logseq (or start editing) on device B — not instantly while the app is closed. If you need an explicit refresh after opening, a `Re-index`/`Refresh` (or `Ctrl/Cmd + R`) forces Logseq to pick up the pulled files. For true background fetch you'd have to schedule `git fetch`/`git pull` yourself (e.g. `cron`/`systemd` on desktop), which is outside this guide's scope.
 
 ## Why and how to fix error: "fatal: not in a git directory"?
 

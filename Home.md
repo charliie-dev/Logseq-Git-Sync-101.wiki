@@ -39,3 +39,10 @@ Lol, just a joke. Take the steps in macOS section as reference if you need it.
 ## 💥 Omg, Something blows up!
 
 Please check [FAQ](https://github.com/CharlesChiuGit/Logseq-Git-Sync-101/wiki/%F0%9F%92%A5-FAQ).
+
+## 🔌 Related tools / community plugins
+
+If you'd rather drive the Git sync from inside Logseq (or from outside it), these community projects are handy alternatives/complements to the manual workflow in this wiki:
+
+- [clstb/logsync](https://github.com/clstb/logsync) — an external tool that keeps a Logseq graph in sync with a Git remote.
+- [haydenull/logseq-plugin-git](https://github.com/haydenull/logseq-plugin-git) — a Logseq plugin that adds in-app buttons for `pull`/`commit`/`push`.

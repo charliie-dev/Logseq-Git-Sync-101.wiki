@@ -1,8 +1,8 @@
 ### Set up Git
 
-This is like typing in the account/password, so make sure you follow **ALL** the steps in [set-up-git](https://docs.github.com/en/get-started/quickstart/set-up-git).
+This is like typing in the account/password, so make sure you follow **ALL** the steps in [set-up-git](https://docs.github.com/en/get-started/git-basics/set-up-git).
 
-NOTE: `SSH-key without passward` is preferred to use in this workflow, **PLEASE** set it properly, **PLEASE**. [Connecting over SSH Section Link](https://docs.github.com/en/get-started/quickstart/set-up-git#connecting-over-ssh)
+NOTE: `SSH-key without passward` is preferred to use in this workflow, **PLEASE** set it properly, **PLEASE**. [Connecting over SSH Section Link](https://docs.github.com/en/get-started/git-basics/set-up-git#connecting-over-ssh)
 
 NOTE: Some OS doesn't start `ssh-agent` by default. Here are some references to start it by default.
 - Windows: [How to enable OpenSSH Agent to access your github repositories on Windows PowerShell](https://dev.to/aka_anoop/how-to-enable-openssh-agent-to-access-your-github-repositories-on-windows-powershell-1ab8)
@@ -27,8 +27,10 @@ Host github.com
 ```
 3. Test if it worked using command 
 ```
-ssh -T github.com
+ssh -T git@github.com
 ```
+
+NOTE: The `git@` part matters. `ssh -T github.com` (without `git@`) is a common typo that makes GitHub refuse the connection.
 
 ### Create a private repo
 
@@ -47,6 +49,20 @@ logseq/.recycle
 ```
 
 NOTE: For users before 0.8.11, you can choose to add `logseq/pages-metadata.edn` in `.gitignore` or upgrade to 0.8.11 and remove `logseq/pages-metadata.edn` since it's deprecated. [ref](https://github.com/logseq/logseq/releases/tag/0.8.11)
+
+### Add .gitattributes in your repo (Optional, reduces journal merge conflicts)
+
+When you edit the same journal/page on two devices, Git treats it as a conflict even if you only appended new blocks on each side. A `union` merge driver makes Git keep **both** sides instead of stopping with conflict markers, which fits Logseq's append-heavy journals well.
+
+In your repo page > Add file > Create new file > Name your file: `.gitattributes`.
+Type those:
+
+```.gitattributes
+*.md  merge=union
+*.org merge=union
+```
+
+NOTE: `merge=union` concatenates both sides of a conflicting hunk (append-friendly), so nothing is lost — but it can leave **duplicate lines** that you may need to tidy up later, and it cannot resolve genuinely contradictory edits to the same line. Apply it only to text notes (`*.md` / `*.org`); never to assets/binaries, where concatenation would corrupt the file.
 
 ### Download this repo, for computer users
 
